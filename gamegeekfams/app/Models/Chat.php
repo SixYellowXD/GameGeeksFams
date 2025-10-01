@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Chat extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'sender_id',
+        'receiver_id',
+        'product_id',
+        'message',
+    ];
+
+    /**
+     * Relasi: Pengirim pesan (Sender)
+     */
+    public function sender()
+    {
+        return $this->belongsTo(User::class, 'sender_id');
+    }
+
+    /**
+     * Relasi: Penerima pesan (Receiver)
+     */
+    public function receiver()
+    {
+        return $this->belongsTo(User::class, 'receiver_id');
+    }
+
+    /**
+     * Relasi: Produk yang dibahas dalam chat
+     */
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
+}
